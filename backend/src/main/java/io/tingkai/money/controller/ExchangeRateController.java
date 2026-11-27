@@ -24,10 +24,10 @@ import io.tingkai.money.service.DataFetcherService;
 import io.tingkai.money.service.ExchangeRateService;
 
 @RestController
-@RequestMapping(value = ExchangeRateController.CONROLLER_PREFIX)
+@RequestMapping(value = ExchangeRateController.CONTROLLER_PREFIX)
 public class ExchangeRateController {
 
-	public static final String CONROLLER_PREFIX = "/exchangeRate";
+	public static final String CONTROLLER_PREFIX = "/exchangeRate";
 	public static final String GET_ALL_PATH = "/getAll";
 	public static final String GET_RECORDS_PATH = "/getRecords";
 	public static final String REFRESH_PATH = "/refresh";
@@ -53,7 +53,7 @@ public class ExchangeRateController {
 
 	@RequestMapping(value = ExchangeRateController.REFRESH_PATH, method = RequestMethod.POST)
 	public SimpleResponse refresh(@RequestParam String currency) throws AlreadyExistException, FieldMissingException, IOException {
-		this.pythonFetcherService.fetechExchangeRateRecord(currency);
+		this.pythonFetcherService.fetchExchangeRateRecord(currency);
 		return new SimpleResponse(true);
 	}
 

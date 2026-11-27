@@ -2,7 +2,7 @@ import axios from 'axios';
 
 import {
     FUND_GET_ALL_PATH, FUND_GET_RECORDS_PATH, FUND_GET_TRACKINGS_PATH, FUND_PREDICT_PATH, FUND_REFRESH_PATH, FUND_TRACK_PATH,
-    FUND_UNTRACK_PATH, USER_FUND_BOUNS_PATH, USER_FUND_BUY_PATH, USER_FUND_DELETE_PATH, USER_FUND_GET_OWN_PATH, USER_FUND_GET_OWN_RECORDS_PATH, USER_FUND_SELL_PATH,
+    FUND_UNTRACK_PATH, USER_FUND_BONUS_PATH, USER_FUND_BUY_PATH, USER_FUND_DELETE_PATH, USER_FUND_GET_OWN_PATH, USER_FUND_GET_OWN_RECORDS_PATH, USER_FUND_SELL_PATH,
     USER_FUND_UPDATE_PATH
 } from './Constant';
 
@@ -141,7 +141,7 @@ const sell = async (accountId: string, fundCode: string, date: Date, share: numb
 };
 
 const bonus = async (accountId: string, fundCode: string, date: Date, share: number, price: number, rate: number, total: number, fileId: string): Promise<UserFundResponse> => {
-    const response = await axios.put(USER_FUND_BOUNS_PATH, { accountId, fundCode, date: AppUtil.toDateStr(date, 'YYYY-MM-DD'), share, price, rate, total, fileId });
+    const response = await axios.put(USER_FUND_BONUS_PATH, { accountId, fundCode, date: AppUtil.toDateStr(date, 'YYYY-MM-DD'), share, price, rate, total, fileId });
     const data: UserFundResponse = response.data;
     return data;
 };

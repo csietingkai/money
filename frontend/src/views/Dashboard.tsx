@@ -75,8 +75,8 @@ class Dashboard extends React.Component<DashboardProps, DashboardState> {
         return balances;
     };
 
-    private getTotalStockValue = (ownStockList: UserStockVo[]): { total: number, benifit: number, percentage: number; } => {
-        const data: { total: number, benifit: number, percentage: number; } = { total: 0, benifit: 0, percentage: 0 };
+    private getTotalStockValue = (ownStockList: UserStockVo[]): { total: number, benefit: number, percentage: number; } => {
+        const data: { total: number, benefit: number, percentage: number; } = { total: 0, benefit: 0, percentage: 0 };
         let cost: number = 0;
         for (const s of ownStockList) {
             const total: number = s.amount * s.price;
@@ -84,13 +84,13 @@ class Dashboard extends React.Component<DashboardProps, DashboardState> {
             cost += s.cost;
         }
         data.total = AppUtil.toNumber(data.total.toFixed(DEFAULT_DECIMAL_PRECISION));
-        data.benifit = AppUtil.toNumber((data.total - cost).toFixed(DEFAULT_DECIMAL_PRECISION));
-        data.percentage = AppUtil.toNumber((data.benifit * 100 / cost).toFixed(DEFAULT_DECIMAL_PRECISION));
+        data.benefit = AppUtil.toNumber((data.total - cost).toFixed(DEFAULT_DECIMAL_PRECISION));
+        data.percentage = AppUtil.toNumber((data.benefit * 100 / cost).toFixed(DEFAULT_DECIMAL_PRECISION));
         return data;
     };
 
-    private getTotalFundValue = (ownStockList: UserFundVo[]): { total: number, benifit: number, percentage: number; } => {
-        const data: { total: number, benifit: number, percentage: number; } = { total: 0, benifit: 0, percentage: 0 };
+    private getTotalFundValue = (ownStockList: UserFundVo[]): { total: number, benefit: number, percentage: number; } => {
+        const data: { total: number, benefit: number, percentage: number; } = { total: 0, benefit: 0, percentage: 0 };
         let cost: number = 0;
         for (const s of ownStockList) {
             const total: number = s.amount * s.price;
@@ -98,8 +98,8 @@ class Dashboard extends React.Component<DashboardProps, DashboardState> {
             cost += s.cost;
         }
         data.total = AppUtil.toNumber(data.total.toFixed(DEFAULT_DECIMAL_PRECISION));
-        data.benifit = AppUtil.toNumber((data.total - cost).toFixed(DEFAULT_DECIMAL_PRECISION));
-        data.percentage = AppUtil.toNumber((data.benifit * 100 / cost).toFixed(DEFAULT_DECIMAL_PRECISION));
+        data.benefit = AppUtil.toNumber((data.total - cost).toFixed(DEFAULT_DECIMAL_PRECISION));
+        data.percentage = AppUtil.toNumber((data.benefit * 100 / cost).toFixed(DEFAULT_DECIMAL_PRECISION));
         return data;
     };
 
@@ -290,8 +290,8 @@ class Dashboard extends React.Component<DashboardProps, DashboardState> {
     render(): React.ReactNode {
         const { accountList, ownStockList, ownFundList } = this.props;
         const accountBalances = this.getTotalAccountBalance(accountList);
-        const { total: totalStockValue, benifit: totalStockBenifit, percentage: totalStockPercentage } = this.getTotalStockValue(ownStockList);
-        const { total: totalFundValue, benifit: totalFundBenifit, percentage: totalFundPercentage } = this.getTotalFundValue(ownFundList);
+        const { total: totalStockValue, benefit: totalStockBenefit, percentage: totalStockPercentage } = this.getTotalStockValue(ownStockList);
+        const { total: totalFundValue, benefit: totalFundBenefit, percentage: totalFundPercentage } = this.getTotalFundValue(ownFundList);
         return (
             <React.Fragment>
                 <CRow className='mb-4' xs={{ gutter: 4 }}>
@@ -302,13 +302,13 @@ class Dashboard extends React.Component<DashboardProps, DashboardState> {
                     <CCol sm={6} xl={4}>
                         {this.balanceCard('stock-card', [
                             { value: AppUtil.numberComma(totalStockValue), desc: <FormattedMessage id='Dashboard.stock.currentValue' /> },
-                            { value: AppUtil.numberComma(totalStockBenifit), desc: <FormattedMessage id='Dashboard.stock.benifit' values={{ val: `${AppUtil.numberComma(totalStockPercentage)}` }} /> }
+                            { value: AppUtil.numberComma(totalStockBenefit), desc: <FormattedMessage id='Dashboard.stock.benefit' values={{ val: `${AppUtil.numberComma(totalStockPercentage)}` }} /> }
                         ], stock)}
                     </CCol>
                     <CCol sm={6} xl={4}>
                         {this.balanceCard('fund-card', [
                             { value: AppUtil.numberComma(totalFundValue), desc: <FormattedMessage id='Dashboard.fund.currentValue' /> },
-                            { value: AppUtil.numberComma(totalFundBenifit), desc: <FormattedMessage id='Dashboard.fund.benifit' values={{ val: `${AppUtil.numberComma(totalFundPercentage)}` }} /> }
+                            { value: AppUtil.numberComma(totalFundBenefit), desc: <FormattedMessage id='Dashboard.fund.benefit' values={{ val: `${AppUtil.numberComma(totalFundPercentage)}` }} /> }
                         ], fund)}
                     </CCol>
                 </CRow>

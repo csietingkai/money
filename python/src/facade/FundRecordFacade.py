@@ -3,6 +3,7 @@ from typing import List
 
 from entity.FundRecord import FundRecord
 from dao import FundRecordDao
+from util import AppUtil
 
 def queryByCode(code: str) -> List[FundRecord]:
     list = FundRecordDao.findByCode(code)
@@ -20,7 +21,7 @@ def insert(entity: FundRecord) -> None:
         print('[DEBUG] entity<{entity}> is not valid FundRecord'.format(entity = entity))
 
 def checkInsertColumn(entity: FundRecord) -> bool:
-    return entity and entity.code and entity.date and isinstance(entity.price, float)
+    return entity and entity.code and entity.date and AppUtil.isValidNumber(entity.price)
 
 def update(entity: FundRecord) -> None:
     if isinstance(entity, FundRecord) and checkUpdateColumn(entity):

@@ -37,10 +37,10 @@ import io.tingkai.money.service.PredictService;
 import io.tingkai.money.service.UserFundService;
 
 @RestController
-@RequestMapping(value = FundController.CONROLLER_PREFIX)
+@RequestMapping(value = FundController.CONTROLLER_PREFIX)
 public class FundController {
 
-	public static final String CONROLLER_PREFIX = "/fund";
+	public static final String CONTROLLER_PREFIX = "/fund";
 	public static final String GET_ALL_PATH = "/getAll";
 	public static final String GET_RECORDS_PATH = "/getRecords";
 	public static final String REFRESH_PATH = "/refresh";

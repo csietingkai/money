@@ -3,6 +3,7 @@ from typing import List
 
 from entity.StockRecord import StockRecord
 from dao import StockRecordDao
+from util import AppUtil
 
 def queryByCode(code: str) -> List[StockRecord]:
     entity = StockRecordDao.findByCode(code)
@@ -20,7 +21,7 @@ def insert(entity: StockRecord) -> None:
         print('[DEBUG] entity<{entity}> is not valid StockRecord'.format(entity = entity))
 
 def checkInsertColumn(entity: StockRecord) -> bool:
-    return entity and entity.code and entity.deal_date and isinstance(entity.deal_share, float) and isinstance(entity.open_price, float) and isinstance(entity.high_price, float) and isinstance(entity.low_price, float) and isinstance(entity.close_price, float)
+    return entity and entity.code and entity.deal_date and AppUtil.isValidNumber(entity.deal_share) and AppUtil.isValidNumber(entity.open_price) and AppUtil.isValidNumber(entity.high_price) and AppUtil.isValidNumber(entity.low_price) and AppUtil.isValidNumber(entity.close_price)
 
 def update(entity: StockRecord) -> None:
     if isinstance(entity, StockRecord) and checkUpdateColumn(entity):

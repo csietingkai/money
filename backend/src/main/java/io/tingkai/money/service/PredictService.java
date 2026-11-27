@@ -69,9 +69,9 @@ public class PredictService {
 				}
 			}
 			for (PredictResultVo vo : vos) {
-				vo.setLower(vo.getLower().setScale(BaseCodeConstant.NUMBER_PERCISION, RoundingMode.HALF_UP));
-				vo.setPrice(vo.getPrice().setScale(BaseCodeConstant.NUMBER_PERCISION, RoundingMode.HALF_UP));
-				vo.setUpper(vo.getUpper().setScale(BaseCodeConstant.NUMBER_PERCISION, RoundingMode.HALF_UP));
+				vo.setLower(vo.getLower().setScale(BaseCodeConstant.NUMBER_PRECISION, RoundingMode.HALF_UP));
+				vo.setPrice(vo.getPrice().setScale(BaseCodeConstant.NUMBER_PRECISION, RoundingMode.HALF_UP));
+				vo.setUpper(vo.getUpper().setScale(BaseCodeConstant.NUMBER_PRECISION, RoundingMode.HALF_UP));
 			}
 		}
 		return vos;

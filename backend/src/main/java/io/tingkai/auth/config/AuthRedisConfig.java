@@ -39,7 +39,7 @@ public class AuthRedisConfig {
 		return newRedisTemplate(authConnectionFactory());
 	}
 
-	@Bean(name = AuthConstant.AUTH_CACHE + "_conectionFactory")
+	@Bean(name = AuthConstant.AUTH_CACHE + "_connectionFactory")
 	public RedisConnectionFactory authConnectionFactory() {
 		return connectionFactory(database);
 	}

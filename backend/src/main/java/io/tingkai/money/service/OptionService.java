@@ -54,13 +54,13 @@ public class OptionService {
 		return options;
 	}
 
-	private List<OptionVo> syncCache(String catergory) {
+	private List<OptionVo> syncCache(String category) {
 		UserSetting userSetting = userSettingFacade.queryByUserId(ContextUtil.getUserId());
 		Lang lang = userSetting.getLang();
-		String key = MessageFormat.format("{0}-{1}", lang.name(), catergory);
+		String key = MessageFormat.format("{0}-{1}", lang.name(), category);
 		List<OptionVo> options = this.appCache.opsForValue().get(key);
 		if (BaseAppUtil.isEmpty(options)) {
-			List<Option> entities = this.optionFacade.queryAll(catergory);
+			List<Option> entities = this.optionFacade.queryAll(category);
 			options = entities.stream().map(o -> OptionVo.of(o.getI18nKey(), I18nUtil.getMessage(lang, o.getI18nKey()))).collect(Collectors.toList());
 			this.appCache.opsForValue().set(key, options);
 		}

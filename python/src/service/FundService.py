@@ -36,7 +36,7 @@ def fetchFund(targetCode):
                     entity.symbol = yf.Ticker(entity.isin_code).ticker
                 if isinItem['header'] == '成立日期':
                     dateStr = isinItem['row'][0]
-                    offeringDate = datetime.datetime(int(dateStr[0:4]), int(dateStr[5:7]), int(dateStr[8:9]))
+                    offeringDate = datetime.datetime(int(dateStr[0:4]), int(dateStr[5:7]), int(dateStr[8:10]))
                     entity.offering_date = offeringDate
         entity.currency = item['newPriceCurrency']
         print('[INFO] fetching fund<{code}>\'s symbol...'.format(code = code))
@@ -66,13 +66,18 @@ def fetchFundRecords(code: str):
             response.close()
             for item in richData['data']['tableRow']['priceHistory']:
                 date = datetime.datetime(int(item['date'][0:4]), int(item['date'][5:7]), int(item['date'][8:10]))
+                price = AppUtil.toPrice(item.get('price'))
+                # skip rows without a usable price instead of aborting the whole fetch
+                if price is None:
+                    print('[WARN] fund<{code}> has invalid price<{price}> on {date}, skipped'.format(code = code, price = item.get('price'), date = item['date']))
+                    continue
                 entity = FundRecord()
                 queryEntity = FundRecordFacade.queryByCodeAndDate(code, date)
                 if queryEntity:
                     entity.id = queryEntity.id
                 entity.code = code
                 entity.date = date
-                entity.price = float(item['price'])
+                entity.price = price
                 if entity.id:
                     FundRecordFacade.update(entity)
                 else:

@@ -4,7 +4,7 @@ import { FormattedMessage } from 'react-intl';
 import { CButton, CCard, CCardBody, CCardFooter, CCol, CForm, CFormInput, CFormLabel, CFormSelect, CRow } from '@coreui/react';
 import AccountApi, { Account } from '../../../api/account';
 import StockApi, { UserStockResponse } from '../../../api/stock';
-import FinancailFileApi from '../../../api/financailFile';
+import FinancialFileApi from '../../../api/financialFile';
 import * as AppUtil from '../../../util/AppUtil';
 import { Option } from '../../../util/Interface';
 import StockTradeCondition from '../interface/StockTradeCondition';
@@ -114,7 +114,7 @@ export default class StockBonusForm extends React.Component<StockBonusFormProps,
     };
 
     private getFilesByDate = async (date: Date): Promise<Option[]> => {
-        const response = await FinancailFileApi.list(date);
+        const response = await FinancialFileApi.list(date);
         const { success, data } = response;
         if (success) {
             return data.map(f => ({ key: f.id, value: f.filename }));

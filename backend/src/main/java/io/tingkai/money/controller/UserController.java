@@ -16,10 +16,10 @@ import io.tingkai.money.entity.UserSetting;
 import io.tingkai.money.service.UserService;
 
 @RestController
-@RequestMapping(value = UserController.CONROLLER_PREFIX)
+@RequestMapping(value = UserController.CONTROLLER_PREFIX)
 public class UserController {
 
-	public static final String CONROLLER_PREFIX = "/user";
+	public static final String CONTROLLER_PREFIX = "/user";
 	public static final String GET_SETTING_PATH = "/setting";
 	public static final String UPDATE_SETTING_PATH = "/updateSetting";
 

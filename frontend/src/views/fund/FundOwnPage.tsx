@@ -86,7 +86,7 @@ class FundOwnPage extends React.Component<FundOwnPageProps, FundOwnPageState> {
         this.setState({ show, ownFundRecordPage: 1 });
     };
 
-    private toggleCalcBenifitWithBonus = async (checked: boolean) => {
+    private toggleCalcBenefitWithBonus = async (checked: boolean) => {
         const { userSetting, setUserSetting } = this.props;
         const newSetting: UserSetting = {
             ...userSetting,
@@ -128,11 +128,11 @@ class FundOwnPage extends React.Component<FundOwnPageProps, FundOwnPageState> {
         const currentValue: number = AppUtil.toNumber((ownFundInfo.price * ownFundInfo.amount).toFixed(DEFAULT_DECIMAL_PRECISION));
         const benefit: number = AppUtil.toNumber((currentValue - ownFundInfo.cost).toFixed(DEFAULT_DECIMAL_PRECISION));
         let benefitColor: string = 'secondary';
-        const postiveSign: string = benefit > 0 ? '+' : '';
+        const positiveSign: string = benefit > 0 ? '+' : '';
         let benefitRate: number = 0;
         const showOwnFundRecords = currentOwnFundRecords.slice((ownFundRecordPage - 1) * DATA_COUNT_PER_PAGE, ownFundRecordPage * DATA_COUNT_PER_PAGE);
         if (ownFundInfo.amount) {
-            benefitColor = AppUtil.getBenifitColor(benefit, stockType);
+            benefitColor = AppUtil.getBenefitColor(benefit, stockType);
             benefitRate = AppUtil.toNumber((benefit * 100 / ownFundInfo.cost).toFixed(DEFAULT_DECIMAL_PRECISION));
         }
         return (
@@ -198,14 +198,14 @@ class FundOwnPage extends React.Component<FundOwnPageProps, FundOwnPageState> {
                                         <FormattedMessage id='FundOwnPage.unrealizedGainLoss' />
                                     </small>
                                     <br />
-                                    <span className={`fw-bold text-${benefitColor}`}>{postiveSign}{AppUtil.numberComma(benefit)}</span>
+                                    <span className={`fw-bold text-${benefitColor}`}>{positiveSign}{AppUtil.numberComma(benefit)}</span>
                                 </div>
                                 <div className='text-end'>
                                     <small className='text-secondary fs-7'>
                                         <FormattedMessage id='FundOwnPage.returnRate' />
                                     </small>
                                     <br />
-                                    <span className={`fw-bold text-${benefitColor}`}>{postiveSign}{AppUtil.numberComma(benefitRate)}%</span>
+                                    <span className={`fw-bold text-${benefitColor}`}>{positiveSign}{AppUtil.numberComma(benefitRate)}%</span>
                                 </div>
                             </div>
                         </CCardBody>
@@ -384,11 +384,11 @@ class FundOwnPage extends React.Component<FundOwnPageProps, FundOwnPageState> {
             <React.Fragment>
                 <CRow className='mb-4'>
                     <CCol sm={12} className='d-flex justify-content-end'>
-                        <CButton className='me-2' color='secondary' variant='outline' onClick={() => this.toggleCalcBenifitWithBonus(!userSetting?.calcBonusInCost)}>
+                        <CButton className='me-2' color='secondary' variant='outline' onClick={() => this.toggleCalcBenefitWithBonus(!userSetting?.calcBonusInCost)}>
                             <CFormSwitch
                                 label={AppUtil.getFormattedMessage(lang, 'StockOwnPage.calcBonusInCost')}
                                 checked={userSetting?.calcBonusInCost}
-                                onChange={(event: React.ChangeEvent<HTMLInputElement>) => this.toggleCalcBenifitWithBonus(event.target.checked)}
+                                onChange={(event: React.ChangeEvent<HTMLInputElement>) => this.toggleCalcBenefitWithBonus(event.target.checked)}
                             />
                         </CButton>
                         <CButton color='secondary' variant='outline' onClick={() => this.toggleShowOwn(!userSetting?.onlyShowOwnFund)}>

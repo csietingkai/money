@@ -4,6 +4,7 @@ import java.text.MessageFormat;
 import java.util.UUID;
 
 import io.tingkai.money.constant.DatabaseConstant;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -21,11 +22,12 @@ public class Option {
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	protected UUID id;
 
-	protected String catergory;
+	@Column(name = "catergory")
+	protected String category;
 
 	protected String name;
 
 	public String getI18nKey() {
-		return MessageFormat.format("OPTION.{0}.{1}", catergory, name);
+		return MessageFormat.format("OPTION.{0}.{1}", category, name);
 	}
 }

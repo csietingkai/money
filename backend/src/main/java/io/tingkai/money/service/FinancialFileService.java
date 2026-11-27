@@ -32,7 +32,7 @@ import io.tingkai.base.util.BaseAppUtil;
 import io.tingkai.money.constant.AppConstant;
 import io.tingkai.money.constant.GridFSFileField;
 import io.tingkai.money.entity.FinancialFile;
-import io.tingkai.money.facade.FinacialFileFacade;
+import io.tingkai.money.facade.FinancialFileFacade;
 import io.tingkai.money.model.exception.FinancialFileNotFoundException;
 import io.tingkai.money.repository.FileRepository;
 
@@ -43,7 +43,7 @@ public class FinancialFileService {
 	private List<FileRepository> fileRepositories;
 
 	@Autowired
-	private FinacialFileFacade finacialFileFacade;
+	private FinancialFileFacade financialFileFacade;
 
 	@Autowired
 	private MongoClient mongoClient;
@@ -55,26 +55,26 @@ public class FinancialFileService {
 
 	public List<FinancialFile> getAll() {
 		UUID userId = ContextUtil.getUserId();
-		return this.finacialFileFacade.queryAll(userId);
+		return this.financialFileFacade.queryAll(userId);
 	}
 
 	public List<FinancialFile> getAll(LocalDateTime date) {
 		UUID userId = ContextUtil.getUserId();
-		return this.finacialFileFacade.queryAll(userId, date);
+		return this.financialFileFacade.queryAll(userId, date);
 	}
 
 	public List<FinancialFile> getAll(String type) {
 		UUID userId = ContextUtil.getUserId();
-		return this.finacialFileFacade.queryAll(userId, type);
+		return this.financialFileFacade.queryAll(userId, type);
 	}
 
 	public List<FinancialFile> getAll(LocalDateTime date, String type) {
 		UUID userId = ContextUtil.getUserId();
-		return this.finacialFileFacade.queryAll(userId, date, type);
+		return this.financialFileFacade.queryAll(userId, date, type);
 	}
 
 	public FinancialFile get(UUID fileId) {
-		return this.finacialFileFacade.query(fileId);
+		return this.financialFileFacade.query(fileId);
 	}
 
 	@Transactional
@@ -84,19 +84,19 @@ public class FinancialFileService {
 		entity.setUserId(ContextUtil.getUserId());
 		entity.setType(type);
 		entity.setDate(date);
-		entity = this.finacialFileFacade.insert(entity);
-		OutputStream updaloadStream = this.getUploadStream(entity);
-		updaloadStream.write(file.getBytes());
-		updaloadStream.close();
+		entity = this.financialFileFacade.insert(entity);
+		OutputStream uploadStream = this.getUploadStream(entity);
+		uploadStream.write(file.getBytes());
+		uploadStream.close();
 		return entity;
 	}
 
 	@Transactional
 	public FinancialFile update(UUID id, String type, LocalDateTime date) throws NotExistException, FieldMissingException {
-		FinancialFile entity = this.finacialFileFacade.query(id);
+		FinancialFile entity = this.financialFileFacade.query(id);
 		entity.setType(type);
 		entity.setDate(date);
-		return this.finacialFileFacade.update(entity);
+		return this.financialFileFacade.update(entity);
 	}
 
 	public InputStreamResource download(UUID fileId) throws FinancialFileNotFoundException {
@@ -109,7 +109,7 @@ public class FinancialFileService {
 	@Transactional
 	public FinancialFile delete(UUID id) throws NotExistException {
 		FinancialFile entity = this.get(id);
-		this.finacialFileFacade.delete(id);
+		this.financialFileFacade.delete(id);
 		GridFSBucket bucket = this.getBucket(this.getFileRepository(entity.getType()).getName());
 		Document metadata = new Document(GridFSFileField.METADATA_PREFIX + GridFSFileField.METADATA_FILE_ID_KEY, entity.getId().toString());
 		MongoCursor<GridFSFile> gridfsFileCursor = bucket.find(metadata).iterator();

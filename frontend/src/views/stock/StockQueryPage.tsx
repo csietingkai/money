@@ -245,11 +245,11 @@ class StockQueryPage extends React.Component<StockQueryPageProps, StockQueryPage
                                                                 </CDropdownItem>
                                                             }
                                                             <CDropdownItem onClick={() => this.tradeStock(s, 'buy')}>
-                                                                <CIcon icon={cartIcon.buy} className={`me-2 text-${AppUtil.getBenifitColor(1, stockType)}`} />
+                                                                <CIcon icon={cartIcon.buy} className={`me-2 text-${AppUtil.getBenefitColor(1, stockType)}`} />
                                                                 <FormattedMessage id='StockQueryPage.searchResult.th.action.buy' />
                                                             </CDropdownItem>
                                                             <CDropdownItem onClick={() => this.tradeStock(s, 'sell')}>
-                                                                <CIcon icon={cartIcon.sell} className={`me-2 text-${AppUtil.getBenifitColor(-1, stockType)}`} />
+                                                                <CIcon icon={cartIcon.sell} className={`me-2 text-${AppUtil.getBenefitColor(-1, stockType)}`} />
                                                                 <FormattedMessage id='StockQueryPage.searchResult.th.action.sell' />
                                                             </CDropdownItem>
                                                         </CDropdownMenu>

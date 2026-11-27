@@ -3,7 +3,7 @@ import { FormattedMessage } from 'react-intl';
 import moment from 'moment';
 import { CButton, CForm, CFormInput, CFormLabel, CFormSelect, CModal, CModalBody, CModalFooter, CModalHeader, CModalTitle, CRow } from '@coreui/react';
 import AccountApi, { Account, AccountRecordVo } from '../../../api/account';
-import FinancailFileApi from '../../../api/financailFile';
+import FinancialFileApi from '../../../api/financialFile';
 import * as AppUtil from '../../../util/AppUtil';
 import { SimpleResponse, Option } from '../../../util/Interface';
 
@@ -114,7 +114,7 @@ export default class AccountRecordModal extends React.Component<AccountRecordMod
     };
 
     private getFilesByDate = async (date: Date): Promise<Option[]> => {
-        const response = await FinancailFileApi.list(date);
+        const response = await FinancialFileApi.list(date);
         const { success, data } = response;
         if (success) {
             return data.map(f => ({ key: f.id, value: f.filename }));
@@ -143,8 +143,8 @@ export default class AccountRecordModal extends React.Component<AccountRecordMod
             notify('TS Error: api is undefined');
             return;
         }
-        const resposne: SimpleResponse = await api;
-        const { success, message } = resposne;
+        const response: SimpleResponse = await api;
+        const { success, message } = response;
         notify(message);
         if (success) {
             if (afterSubmit) {

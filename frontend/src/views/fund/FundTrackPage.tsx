@@ -56,7 +56,7 @@ class FundTrackPage extends React.Component<FundTrackPageProps, FundTrackPageSta
     };
 
     private getCard = (fund: UserTrackingFundVo, stockType: StockType): React.ReactNode => {
-        const color: string = AppUtil.getBenifitColor(fund.amplitude, stockType);
+        const color: string = AppUtil.getBenefitColor(fund.amplitude, stockType);
         let icon: string[] = cilArrowCircleRight;
         if (fund.amplitude > 0) {
             icon = cilArrowCircleTop;

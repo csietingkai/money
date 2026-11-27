@@ -8,7 +8,7 @@ export const DEFAULT_ROLE_KEY: string = 'DEFAULT_ROLE';
 export const DEFAULT_RECORD_TYPE_KEY: string = 'DEFAULT_RECORD_TYPE';
 
 // notify position
-export const NOTIFICATION_SHOW_POGRESS_BAR: boolean = false;
+export const NOTIFICATION_SHOW_PROGRESS_BAR: boolean = false;
 export const NOTIFICATION_PAUSE_ON_HOVER: boolean = true;
 export const NOTIFICATION_CLOSE_DELAY_SECONDS: number = 2;
 

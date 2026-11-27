@@ -13,10 +13,10 @@ import io.tingkai.money.entity.BankInfo;
 import io.tingkai.money.service.BankInfoService;
 
 @RestController
-@RequestMapping(value = BankInfoController.CONROLLER_PREFIX)
+@RequestMapping(value = BankInfoController.CONTROLLER_PREFIX)
 public class BankInfoController {
 
-	public static final String CONROLLER_PREFIX = "/bankInfo";
+	public static final String CONTROLLER_PREFIX = "/bankInfo";
 	public static final String GET_ALL_PATH = "/getAll";
 
 	@Autowired

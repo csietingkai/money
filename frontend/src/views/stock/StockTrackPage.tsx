@@ -56,7 +56,7 @@ class StockTrackPage extends React.Component<StockTrackPageProps, StockTrackPage
     };
 
     private getCard = (stock: UserTrackingStockVo, stockType: StockType): React.ReactNode => {
-        const color: string = AppUtil.getBenifitColor(stock.amplitude, stockType);
+        const color: string = AppUtil.getBenefitColor(stock.amplitude, stockType);
         let icon: string[] = cilArrowCircleRight;
         if (stock.amplitude > 0) {
             icon = cilArrowCircleTop;

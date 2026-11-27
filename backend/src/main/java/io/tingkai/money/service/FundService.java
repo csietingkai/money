@@ -91,15 +91,15 @@ public class FundService {
 			di++;
 			if (i >= CodeConstant.MA_DAYS[di] - 1) {
 				BigDecimal ma20 = sums[di].divide(BigDecimal.valueOf(CodeConstant.MA_DAYS[di]));
-				// standard deviaction
+				// standard deviation
 				BigDecimal total = BigDecimal.ZERO;
 				for (int j = 0; j < CodeConstant.MA_DAYS[di]; j++) {
 					total = total.add(BigDecimal.valueOf(Math.pow(records.get(i - j).getPrice().subtract(ma20).doubleValue(), 2)));
 				}
-				double standardDeviaction = Math.sqrt(total.divide(BigDecimal.valueOf(CodeConstant.MA_DAYS[di]), BaseCodeConstant.NUMBER_PERCISION, RoundingMode.HALF_UP).doubleValue());
+				double standardDeviation = Math.sqrt(total.divide(BigDecimal.valueOf(CodeConstant.MA_DAYS[di]), BaseCodeConstant.NUMBER_PRECISION, RoundingMode.HALF_UP).doubleValue());
 				vo.setMa20(ma20);
-				vo.setBbup(ma20.add(BigDecimal.valueOf(standardDeviaction)).add(BigDecimal.valueOf(standardDeviaction)).setScale(BaseCodeConstant.NUMBER_PERCISION, RoundingMode.HALF_UP));
-				vo.setBbdown(ma20.subtract(BigDecimal.valueOf(standardDeviaction)).subtract(BigDecimal.valueOf(standardDeviaction)).setScale(BaseCodeConstant.NUMBER_PERCISION, RoundingMode.HALF_UP));
+				vo.setBbup(ma20.add(BigDecimal.valueOf(standardDeviation)).add(BigDecimal.valueOf(standardDeviation)).setScale(BaseCodeConstant.NUMBER_PRECISION, RoundingMode.HALF_UP));
+				vo.setBbdown(ma20.subtract(BigDecimal.valueOf(standardDeviation)).subtract(BigDecimal.valueOf(standardDeviation)).setScale(BaseCodeConstant.NUMBER_PRECISION, RoundingMode.HALF_UP));
 				sums[di] = sums[di].subtract(records.get(i - CodeConstant.MA_DAYS[di] + 1).getPrice());
 			}
 			di++;
@@ -109,7 +109,7 @@ public class FundService {
 			}
 			di++;
 			if (i >= CodeConstant.MA_DAYS[di] - 1) {
-				vo.setMa60(sums[di].divide(BigDecimal.valueOf(CodeConstant.MA_DAYS[di]), BaseCodeConstant.NUMBER_PERCISION, RoundingMode.HALF_UP));
+				vo.setMa60(sums[di].divide(BigDecimal.valueOf(CodeConstant.MA_DAYS[di]), BaseCodeConstant.NUMBER_PRECISION, RoundingMode.HALF_UP));
 				sums[di] = sums[di].subtract(records.get(i - CodeConstant.MA_DAYS[di] + 1).getPrice());
 			}
 			vos.add(vo);

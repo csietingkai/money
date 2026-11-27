@@ -12,7 +12,7 @@ import io.tingkai.money.entity.Option;
 @Repository
 public interface OptionDao extends JpaRepository<Option, UUID> {
 
-	public List<Option> findByCatergory(String catergory);
+	public List<Option> findByCategory(String category);
 
-	public Optional<Option> findByCatergoryAndName(String catergory, String name);
+	public Optional<Option> findByCategoryAndName(String category, String name);
 }

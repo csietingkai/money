@@ -41,11 +41,11 @@
     "Dashboard": {
         "stock": {
             "currentValue": "Current Stock",
-            "benifit": "Benifit: {val}%"
+            "benefit": "Benefit: {val}%"
         },
         "fund": {
             "currentValue": "Current Fund",
-            "benifit": "Benifit: {val}%"
+            "benefit": "Benefit: {val}%"
         },
         "monthIncomeDetail": "Month Income Detail",
         "monthExpendDetail": "Month Expend Detail",
@@ -275,7 +275,7 @@
     },
     "StockOwnPage": {
         "onlyShowOwn": "Only Show Own",
-        "calcBonusInCost": "Benifit With Bonus",
+        "calcBonusInCost": "Benefit With Bonus",
         "record.subtitle": "trade records",
         "queryHistoryPrice": "Query History Price",
         "showHistoryRecords": "Transaction History",

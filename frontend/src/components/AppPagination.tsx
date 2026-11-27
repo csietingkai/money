@@ -28,8 +28,8 @@ class AppPagination extends React.Component<AppPaginationProps, AppPaginationSta
 		const pages: React.ReactNode[] = [];
 		let startPage: number = 1;
 		let endPage: number = maxPage;
-		let hasStartEllpsis: boolean = false;
-		let hasEndEllpsis: boolean = false;
+		let hasStartEllipsis: boolean = false;
+		let hasEndEllipsis: boolean = false;
 		if (maxPage > MAX_SHOW_PAGE) {
 			if (currentPage > PAGE_DELTA && currentPage <= maxPage - PAGE_DELTA) {
 				startPage = currentPage - PAGE_DELTA;
@@ -43,10 +43,10 @@ class AppPagination extends React.Component<AppPaginationProps, AppPaginationSta
 				endPage = maxPage;
 			}
 			if (currentPage < maxPage - PAGE_DELTA) {
-				hasEndEllpsis = true;
+				hasEndEllipsis = true;
 			}
 			if (currentPage > PAGE_DELTA + 1) {
-				hasStartEllpsis = true;
+				hasStartEllipsis = true;
 			}
 		}
 
@@ -60,9 +60,9 @@ class AppPagination extends React.Component<AppPaginationProps, AppPaginationSta
 						<CIcon icon={cilChevronLeft}></CIcon>
 					</span>
 				</CPaginationItem>
-				{hasStartEllpsis ? <CPaginationItem disabled>…</CPaginationItem> : <React.Fragment></React.Fragment>}
+				{hasStartEllipsis ? <CPaginationItem disabled>…</CPaginationItem> : <React.Fragment></React.Fragment>}
 				{pages}
-				{hasEndEllpsis ? <CPaginationItem disabled>…</CPaginationItem> : <React.Fragment></React.Fragment>}
+				{hasEndEllipsis ? <CPaginationItem disabled>…</CPaginationItem> : <React.Fragment></React.Fragment>}
 				<CPaginationItem aria-label='Next' disabled={currentPage === maxPage || totalDataCount === 0} onClick={() => onChange(currentPage + 1)}>
 					<span aria-hidden='true'>
 						<CIcon icon={cilChevronRight}></CIcon></span>

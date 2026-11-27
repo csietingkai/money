@@ -41,11 +41,11 @@
     "Dashboard": {
         "stock": {
             "currentValue": "股票現值",
-            "benifit": "預估損益率：{val}%"
+            "benefit": "預估損益率：{val}%"
         },
         "fund": {
             "currentValue": "基金現值",
-            "benifit": "預估損益率：{val}%"
+            "benefit": "預估損益率：{val}%"
         },
         "monthIncomeDetail": "月收入分類",
         "monthExpendDetail": "月支出分類",

@@ -86,7 +86,7 @@ class StockOwnPage extends React.Component<StockOwnPageProps, StockOwnPageState>
         this.setState({ show, ownStockRecordPage: 1 });
     };
 
-    private toggleCalcBenifitWithBonus = async (checked: boolean) => {
+    private toggleCalcBenefitWithBonus = async (checked: boolean) => {
         const { userSetting, setUserSetting } = this.props;
         const newSetting: UserSetting = {
             ...userSetting,
@@ -128,10 +128,10 @@ class StockOwnPage extends React.Component<StockOwnPageProps, StockOwnPageState>
         const currentValue: number = AppUtil.toNumber((ownStockInfo.price * ownStockInfo.amount).toFixed(DEFAULT_DECIMAL_PRECISION));
         const benefit: number = AppUtil.toNumber((currentValue - ownStockInfo.cost).toFixed(DEFAULT_DECIMAL_PRECISION));
         let benefitColor: string = 'secondary';
-        const postiveSign: string = benefit > 0 ? '+' : '';
+        const positiveSign: string = benefit > 0 ? '+' : '';
         let benefitRate: number = 0;
         if (ownStockInfo.amount) {
-            benefitColor = AppUtil.getBenifitColor(benefit, stockType);
+            benefitColor = AppUtil.getBenefitColor(benefit, stockType);
             benefitRate = AppUtil.toNumber((benefit * 100 / ownStockInfo.cost).toFixed(DEFAULT_DECIMAL_PRECISION));
         }
         const showOwnStockRecords = currentOwnStockRecords.slice((ownStockRecordPage - 1) * DATA_COUNT_PER_PAGE, ownStockRecordPage * DATA_COUNT_PER_PAGE);
@@ -198,14 +198,14 @@ class StockOwnPage extends React.Component<StockOwnPageProps, StockOwnPageState>
                                         <FormattedMessage id='StockOwnPage.unrealizedGainLoss' />
                                     </small>
                                     <br />
-                                    <span className={`fw-bold text-${benefitColor}`}>{postiveSign}{AppUtil.numberComma(benefit)}</span>
+                                    <span className={`fw-bold text-${benefitColor}`}>{positiveSign}{AppUtil.numberComma(benefit)}</span>
                                 </div>
                                 <div className='text-end'>
                                     <small className='text-secondary fs-7'>
                                         <FormattedMessage id='StockOwnPage.returnRate' />
                                     </small>
                                     <br />
-                                    <span className={`fw-bold text-${benefitColor}`}>{postiveSign}{AppUtil.numberComma(benefitRate)}%</span>
+                                    <span className={`fw-bold text-${benefitColor}`}>{positiveSign}{AppUtil.numberComma(benefitRate)}%</span>
                                 </div>
                             </div>
                         </CCardBody>
@@ -375,11 +375,11 @@ class StockOwnPage extends React.Component<StockOwnPageProps, StockOwnPageState>
             <React.Fragment>
                 <CRow className='mb-4'>
                     <CCol sm={12} className='d-grid gap-2 d-flex justify-content-end'>
-                        <CButton className='me-2' color='secondary' variant='outline' onClick={() => this.toggleCalcBenifitWithBonus(!userSetting?.calcBonusInCost)}>
+                        <CButton className='me-2' color='secondary' variant='outline' onClick={() => this.toggleCalcBenefitWithBonus(!userSetting?.calcBonusInCost)}>
                             <CFormSwitch
                                 label={AppUtil.getFormattedMessage(lang, 'StockOwnPage.calcBonusInCost')}
                                 checked={userSetting?.calcBonusInCost}
-                                onChange={(event: React.ChangeEvent<HTMLInputElement>) => this.toggleCalcBenifitWithBonus(event.target.checked)}
+                                onChange={(event: React.ChangeEvent<HTMLInputElement>) => this.toggleCalcBenefitWithBonus(event.target.checked)}
                             />
                         </CButton>
                         <CButton color='secondary' variant='outline' onClick={() => this.toggleShowOwn(!userSetting?.onlyShowOwnStock)}>

@@ -10,7 +10,7 @@ from util import CodeConstant
 
 def fetchAllExchangeRateRecord(currency: str):
     try:
-        print('[INFO] fetching exhcnage rate <{currency}>'.format(currency = currency))
+        print('[INFO] fetching exchange rate <{currency}>'.format(currency = currency))
         now = datetime.datetime.now()
         target = datetime.datetime(datetime.datetime.now().year - 1, 1, 1)
         records = ExchangeRateRecordFacade.queryByCurrency(currency)
@@ -20,7 +20,7 @@ def fetchAllExchangeRateRecord(currency: str):
             target += datetime.timedelta(days = 1)
 
         while target.year * 12 + target.month <= now.year * 12 + now.month:
-            print('[DEBUG] fetching exhcnage rate <{currency}> {year}/{month} data...'.format(currency = currency, year = target.year, month = target.month))
+            print('[DEBUG] fetching exchange rate <{currency}> {year}/{month} data...'.format(currency = currency, year = target.year, month = target.month))
             url = CodeConstant.EXCHANGE_RATE_RECORD_URL.format(year = str(target.year), month = str(target.month).zfill(2), currency = currency)
             url_open = urllib.request.urlopen(url)
             csvfile = csv.reader(io.StringIO(url_open.read().decode('utf-8')), delimiter=',')

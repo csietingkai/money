@@ -22,7 +22,7 @@ export interface SettingPageState {
     userForm: {
         username: string;
         userPwd: string;
-        conmfirmPwd: string;
+        confirmPwd: string;
     };
     settingForm: {
         stockType: string;
@@ -43,7 +43,7 @@ class SettingPage extends React.Component<SettingPageProps, SettingPageState> {
             userForm: {
                 username: username,
                 userPwd: '',
-                conmfirmPwd: ''
+                confirmPwd: ''
             },
             settingForm: {
                 stockType: userSetting?.stockType,
@@ -59,14 +59,14 @@ class SettingPage extends React.Component<SettingPageProps, SettingPageState> {
     private updatePwd = async () => {
         const { notify } = this.props;
         const { userForm } = this.state;
-        if (userForm.userPwd !== userForm.conmfirmPwd) {
+        if (userForm.userPwd !== userForm.confirmPwd) {
             notify('Please check field \'Confirm Password\' and \'New Password\' values are the same.');
             return;
         }
         const response = await AuthApi.changePwd(userForm.userPwd);
         const { message } = response;
         notify(message);
-        this.setState({ userForm: { ...userForm, userPwd: '', conmfirmPwd: '' } });
+        this.setState({ userForm: { ...userForm, userPwd: '', confirmPwd: '' } });
     };
 
     private updateUserSetting = async () => {
@@ -166,8 +166,8 @@ class SettingPage extends React.Component<SettingPageProps, SettingPageState> {
                                         <CFormInput
                                             type='password'
                                             autoComplete='off'
-                                            value={userForm.conmfirmPwd}
-                                            onChange={(event) => this.setState({ userForm: { ...userForm, conmfirmPwd: event.target.value as string } })}
+                                            value={userForm.confirmPwd}
+                                            onChange={(event) => this.setState({ userForm: { ...userForm, confirmPwd: event.target.value as string } })}
                                         />
                                     </CCol>
                                 </CRow>

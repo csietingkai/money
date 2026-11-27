@@ -39,10 +39,10 @@ import io.tingkai.money.service.StockService;
 import io.tingkai.money.service.UserStockService;
 
 @RestController
-@RequestMapping(value = StockController.CONROLLER_PREFIX)
+@RequestMapping(value = StockController.CONTROLLER_PREFIX)
 public class StockController {
 
-	public static final String CONROLLER_PREFIX = "/stock";
+	public static final String CONTROLLER_PREFIX = "/stock";
 	public static final String GET_ALL_PATH = "/getAll";
 	public static final String GET_RECORDS_PATH = "/getRecords";
 	public static final String REFRESH_PATH = "/refresh";

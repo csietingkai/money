@@ -43,7 +43,7 @@ public class DataFetcherService {
 	@Qualifier(CodeConstant.PYTHON_CACHE)
 	private RedisTemplate<String, Map<String, Long>> exchangeRateRecordCache;
 
-	public void fetechExchangeRateRecord(String currency) {
+	public void fetchExchangeRateRecord(String currency) {
 		// @formatter:off
 		UriComponentsBuilder builder = UriComponentsBuilder
 				.fromUriString(AppConstant.PYTHON_BASE_URL + PYTHON_FETCH_EXCHANGE_RATE_RECORDS_PATH)

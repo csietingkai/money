@@ -85,7 +85,7 @@ public class ScheduleTaskService {
 			if ((BaseAppUtil.isPresent(lastRecord) && !today.toLocalDate().isEqual(lastRecord.getDate().toLocalDate())) || BaseAppUtil.isEmpty(lastRecord)) {
 				log.info(MessageFormat.format("Fetching {0}<{1}> records", exchangeRate.getName(), exchangeRate.getCurrency()));
 				pythonCache.opsForValue().set(CodeConstant.EXCHANGE_RATE_FETCHING_CURRENCY, exchangeRate.getCurrency());
-				pythonFetcherService.fetechExchangeRateRecord(exchangeRate.getCurrency());
+				pythonFetcherService.fetchExchangeRateRecord(exchangeRate.getCurrency());
 				try {
 					TimeUnit.SECONDS.sleep(3);
 				} catch (InterruptedException e) {

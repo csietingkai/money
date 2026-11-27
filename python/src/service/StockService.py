@@ -3,6 +3,7 @@ import requests
 import pandas
 import time
 import re
+import traceback
 import yfinance as yf
 from typing import Optional
 
@@ -114,7 +115,11 @@ def fetchStockRecordFromYahoo(symbol: str, start: datetime, end: datetime):
             highPrice = handleYahooPrice(highLst[i])
             lowPrice = handleYahooPrice(lowLst[i])
             closePrice = handleYahooPrice(closeLst[i])
-            dealShare = handleYahooPrice(volumeLst[i])
+            # yahoo returns NaN prices on days without trades or for incomplete rows, skip them
+            if None in (openPrice, highPrice, lowPrice, closePrice):
+                print('[WARN] stock<{symbol}> has no valid price on {date}, skipped'.format(symbol = symbol, date = dateLst[i]))
+                continue
+            dealShare = handleYahooPrice(volumeLst[i], 0.0)
             entity = StockRecord()
             queryStockRecord = StockRecordFacade.queryByCodeAndDealDate(code, dealDate)
             if queryStockRecord:
@@ -133,8 +138,7 @@ def fetchStockRecordFromYahoo(symbol: str, start: datetime, end: datetime):
                 StockRecordFacade.insert(entity)
         return 'SUCCESS'
     except Exception as e:
-        e.with_traceback()
-        print(e)
+        traceback.print_exc()
         return str(e)
 
 def fetchStockRecordFromTwse(code: str, start: int, end: Optional[int]):
@@ -234,10 +238,10 @@ def fetchStockRecordFromTpex(code: str, start: int, end: Optional[int]):
                         entity.code = code
                         entity.deal_date = dealDate
                         entity.deal_share = AppUtil.toNumber(item[1])
-                        entity.open_price = AppUtil.toNumber(item[3], currentClose)
-                        entity.high_price = AppUtil.toNumber(item[4], currentClose)
-                        entity.low_price = AppUtil.toNumber(item[5], currentClose)
-                        entity.close_price = AppUtil.toNumber(item[6], currentClose)
+                        entity.open_price = AppUtil.toNumber(item[3], 4, currentClose)
+                        entity.high_price = AppUtil.toNumber(item[4], 4, currentClose)
+                        entity.low_price = AppUtil.toNumber(item[5], 4, currentClose)
+                        entity.close_price = AppUtil.toNumber(item[6], 4, currentClose)
                         currentClose = entity.close_price
                         # entity has id means update
                         if entity.id:
@@ -259,31 +263,32 @@ def fetchStockRecordFromTpex(code: str, start: int, end: Optional[int]):
 def isWarrant(code: str) -> bool:
     return re.search("[0-9]{6}", code) or re.search("[0-9]{5}[PFQCBXY]", code)
 
-def handleYahooPrice(price: float) -> float:
-    if price is None:
-        price = 0
-    step, percision = priceStep(price)
-    priceStr = ("{:." + str(percision) + "f}").format(price)
-    return AppUtil.toNumber(priceStr, percision)
+def handleYahooPrice(price: float, defaultVal: Optional[float] = None) -> Optional[float]:
+    # pandas.isna covers None, float NaN and numpy NaN
+    if pandas.isna(price):
+        return defaultVal
+    step, precision = priceStep(price)
+    priceStr = ("{:." + str(precision) + "f}").format(price)
+    return AppUtil.toNumber(priceStr, precision)
 
 # 股價升降級距
 def priceStep(price: float):
     step = 0.01
-    percision = 2
+    precision = 2
     if price >= 1000:
         step = 5
-        percision = 0
+        precision = 0
     elif price >= 500:
         step = 1
-        percision = 0
+        precision = 0
     elif price >= 100:
         step = 0.5
-        percision = 1
+        precision = 1
     elif price >= 50:
         step = 0.1
-        percision = 1
+        precision = 1
     elif price >= 10:
         step = 0.05
-        percision = 2
+        precision = 2
 
-    return step, percision
+    return step, precision

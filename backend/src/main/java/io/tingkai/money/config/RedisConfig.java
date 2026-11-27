@@ -50,12 +50,12 @@ public class RedisConfig {
 	}
 
 	@Primary
-	@Bean(name = CodeConstant.APP_CACHE + "_conectionFactory")
+	@Bean(name = CodeConstant.APP_CACHE + "_connectionFactory")
 	public RedisConnectionFactory appConnectionFactory() {
 		return connectionFactory(appDatabase);
 	}
 
-	@Bean(name = CodeConstant.PYTHON_CACHE + "_conectionFactory")
+	@Bean(name = CodeConstant.PYTHON_CACHE + "_connectionFactory")
 	public RedisConnectionFactory pythonConnectionFactory() {
 		return connectionFactory(pythonDatabase);
 	}

@@ -2,7 +2,7 @@ import { Lang } from '../../util/Interface';
 import zh from './translation.zh.json';
 import en from './translation.en.json';
 
-export type Dictoinary = { [lang in Lang]: Record<string, string> };
+export type Dictionary = { [lang in Lang]: Record<string, string> };
 const flattenObject = (obj: any, connector: string = '.'): Record<string, string> => {
     const resultObj: Record<string, string> = {};
 
@@ -18,7 +18,7 @@ const flattenObject = (obj: any, connector: string = '.'): Record<string, string
     }
     return resultObj;
 };
-const dictionary: Dictoinary = {
+const dictionary: Dictionary = {
     zh: flattenObject(zh),
     en: flattenObject(en),
 };

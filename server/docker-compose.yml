@@ -6,7 +6,7 @@ services:
     container_name: ${CONTAINER_NAME_PREFIX}-${POSTGRES_SERVICE}
     restart: always
     ports:
-      - ${POSTGRES_PORT}:${POSTGRES_INTERNEL_PORT}
+      - ${POSTGRES_PORT}:${POSTGRES_INTERNAL_PORT}
     volumes:
       - ${POSTGRES_DIR}:/var/lib/postgresql/data
     environment:
@@ -16,7 +16,7 @@ services:
     container_name: ${CONTAINER_NAME_PREFIX}-${MONGO_SERVICE}
     restart: always
     ports:
-      - ${MONGO_PORT}:${MONGO_INTERNEL_PORT}
+      - ${MONGO_PORT}:${MONGO_INTERNAL_PORT}
     volumes:
       - ${MONGO_DIR}:/data/db
       - ${MONGO_CONFIG}:/etc/mongod.conf
@@ -29,7 +29,7 @@ services:
     restart: always
     command: --requirepass ${REDIS_ROOT_PASSWORD}
     ports:
-      - ${REDIS_PORT}:${REDIS_INTERNEL_PORT}
+      - ${REDIS_PORT}:${REDIS_INTERNAL_PORT}
     volumes:
       - ${REDIS_DIR}:/data
   money-python:
@@ -37,12 +37,12 @@ services:
     container_name: ${CONTAINER_NAME_PREFIX}-${PYTHON_SERVICE}
     restart: always
     ports:
-      - ${PYTHON_PORT}:${PYTHON_INTERNEL_PORT}
+      - ${PYTHON_PORT}:${PYTHON_INTERNAL_PORT}
     depends_on:
       - money-postgres
     environment:
       - DATASOURCE_HOST=${POSTGRES_SERVICE}
-      - DATASOURCE_PORT=${POSTGRES_INTERNEL_PORT}
+      - DATASOURCE_PORT=${POSTGRES_INTERNAL_PORT}
       - DATASOURCE_DB=postgres
       - DATASOURCE_USERNAME=postgres
       - DATASOURCE_PASSWORD=${POSTGRES_ROOT_PASSWORD}
@@ -63,32 +63,32 @@ services:
       - SPRING_DATASOURCE_AUTH_JDBCURL=jdbc:postgresql://auth-postgres:5432/postgres
       - SPRING_DATASOURCE_AUTH_USERNAME=postgres
       - SPRING_DATASOURCE_AUTH_PASSWORD=${POSTGRES_ROOT_PASSWORD}
-      - SPRING_DATASOURCE_MONEY_JDBCURL=jdbc:postgresql://money-postgres:${POSTGRES_INTERNEL_PORT}/postgres
+      - SPRING_DATASOURCE_MONEY_JDBCURL=jdbc:postgresql://money-postgres:${POSTGRES_INTERNAL_PORT}/postgres
       - SPRING_DATASOURCE_MONEY_USERNAME=postgres
       - SPRING_DATASOURCE_MONEY_PASSWORD=${POSTGRES_ROOT_PASSWORD}
       - SPRING_DATA_MONGODB_HOST=money-mongo
-      - SPRING_DATA_MONGODB_PORT=${MONGO_INTERNEL_PORT}
+      - SPRING_DATA_MONGODB_PORT=${MONGO_INTERNAL_PORT}
       - SPRING_DATA_MONGODB_AUTHENTICATION-database=admin
       - SPRING_DATA_MONGODB_DATABASE=money
       - SPRING_DATA_MONGODB_GRID_FS_DATABASE=money
       - SPRING_DATA_MONGODB_USERNAME=${MONGO_ROOT_USERNAME}
       - SPRING_DATA_MONGODB_PASSWORD=${MONGO_ROOT_PASSWORD}
       - SPRING_REDIS_AUTH_HOST=auth-redis
-      - SPRING_REDIS_AUTH_PORT=${REDIS_INTERNEL_PORT}
+      - SPRING_REDIS_AUTH_PORT=${REDIS_INTERNAL_PORT}
       - SPRING_REDIS_AUTH_PASSWORD=${REDIS_ROOT_PASSWORD}
       - SPRING_REDIS_AUTH_DATABASE=0
       - SPRING_REDIS_MONEY_HOST=money-${REDIS_SERVICE}
-      - SPRING_REDIS_MONEY_PORT=${REDIS_INTERNEL_PORT}
+      - SPRING_REDIS_MONEY_PORT=${REDIS_INTERNAL_PORT}
       - SPRING_REDIS_MONEY_PASSWORD=${REDIS_ROOT_PASSWORD}
       - SPRING_REDIS_MONEY_APP_DATABASE=0
       - SPRING_REDIS_MONEY_PYTHON_DATABASE=1
-      - PYTHON_BASE_URL=http://money-python:${PYTHON_INTERNEL_PORT}
+      - PYTHON_BASE_URL=http://money-python:${PYTHON_INTERNAL_PORT}
   money-frontend:
     image: tingkai/money-frontend:${FRONTEND_VERSION}
     container_name: ${CONTAINER_NAME_PREFIX}-${FRONTEND_SERVICE}
     restart: always
     ports:
-      - ${FRONTEND_PORT}:${FRONTEND_INTERNEL_PORT}
+      - ${FRONTEND_PORT}:${FRONTEND_INTERNAL_PORT}
     depends_on:
       - money-backend
     environment:

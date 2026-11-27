@@ -5,7 +5,7 @@ import { CButton, CCard, CCardBody, CCardFooter, CCol, CForm, CFormInput, CFormL
 import { UserSetting } from '../../../api/auth';
 import AccountApi, { Account } from '../../../api/account';
 import FundApi, { UserFundListResponse, UserFundResponse, UserFundVo } from '../../../api/fund';
-import FinancailFileApi from '../../../api/financailFile';
+import FinancialFileApi from '../../../api/financialFile';
 import * as AppUtil from '../../../util/AppUtil';
 import { DEFAULT_DECIMAL_PRECISION } from '../../../util/Constant';
 import { Option } from '../../../util/Interface';
@@ -114,7 +114,7 @@ export default class FundBonusForm extends React.Component<FundBonusFormProps, F
     };
 
     private getFilesByDate = async (date: Date): Promise<Option[]> => {
-        const response = await FinancailFileApi.list(date);
+        const response = await FinancialFileApi.list(date);
         const { success, data } = response;
         if (success) {
             return data.map(f => ({ key: f.id, value: f.filename }));

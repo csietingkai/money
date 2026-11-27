@@ -7,7 +7,7 @@ import { cilCloudUpload, cilPencil, cilTrash, cilZoom } from '@coreui/icons';
 import CIcon from '@coreui/icons-react';
 import AppConfirmModal from '../../components/AppConfirmModal';
 import AppPagination from '../../components/AppPagination';
-import FinancailFileApi, { FinancialFile } from '../../api/financailFile';
+import FinancialFileApi, { FinancialFile } from '../../api/financialFile';
 import { ReduxState, getAuthTokenId, getFileTypes, isMobile } from '../../reducer/Selector';
 import { SetNotifyDispatcher } from '../../reducer/PropsMapper';
 import * as AppUtil from '../../util/AppUtil';
@@ -66,7 +66,7 @@ class FileManagePage extends React.Component<FileManagePageProps, FileManagePage
 
     private init = async () => {
         const { notify } = this.props;
-        const response = await FinancailFileApi.list();
+        const response = await FinancialFileApi.list();
         const { success, data, message } = response;
         if (success) {
             this.setState({ files: data });
@@ -78,7 +78,7 @@ class FileManagePage extends React.Component<FileManagePageProps, FileManagePage
     private upload = async () => {
         const { notify } = this.props;
         const { uploadForm } = this.state;
-        const response = await FinancailFileApi.upload(uploadForm.file, uploadForm.date, uploadForm.type);
+        const response = await FinancialFileApi.upload(uploadForm.file, uploadForm.date, uploadForm.type);
         const { success, message } = response;
         notify(message);
         if (success) {
@@ -94,7 +94,7 @@ class FileManagePage extends React.Component<FileManagePageProps, FileManagePage
     private update = async () => {
         const { notify } = this.props;
         const { editForm } = this.state;
-        const response = await FinancailFileApi.update(editForm.id, editForm.type, editForm.date);
+        const response = await FinancialFileApi.update(editForm.id, editForm.type, editForm.date);
         const { success, message } = response;
         notify(message);
         if (success) {
@@ -105,7 +105,7 @@ class FileManagePage extends React.Component<FileManagePageProps, FileManagePage
 
     private preview = async (fileId: string) => {
         const { isMobile, notify } = this.props;
-        const [filename, data] = await FinancailFileApi.download(fileId);
+        const [filename, data] = await FinancialFileApi.download(fileId);
         if (!data) {
             notify(filename);
             return;
@@ -115,7 +115,7 @@ class FileManagePage extends React.Component<FileManagePageProps, FileManagePage
 
     private remove = async (fileId: string) => {
         const { notify } = this.props;
-        const { success, message } = await FinancailFileApi.remove(fileId);
+        const { success, message } = await FinancialFileApi.remove(fileId);
         notify(message);
         if (success) {
             this.init();

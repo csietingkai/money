@@ -305,7 +305,7 @@ class AccountPage extends React.Component<AccountPageProps, AccountPageState> {
                             <div className='col-sm-9'>
                                 <CFormInput
                                     type='text'
-                                    placeholder='Enter your new 16 digitals bank number'
+                                    placeholder='Enter your new 16 digits bank number'
                                     value={addAccountForm.bankNo}
                                     onChange={(event: any) => this.setState({ addAccountForm: { ...addAccountForm, bankNo: event.target.value as string } })}
                                 />
@@ -422,7 +422,7 @@ class AccountPage extends React.Component<AccountPageProps, AccountPageState> {
                             <div className='col-sm-9'>
                                 <CFormInput
                                     type='text'
-                                    placeholder='Enter your new 16 digitals bank number'
+                                    placeholder='Enter your new 16 digits bank number'
                                     value={editAccountForm.bankNo}
                                     onChange={(event: any) => this.setState({ editAccountForm: { ...editAccountForm, bankNo: event.target.value as string } })}
                                 />

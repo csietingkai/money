@@ -23,8 +23,8 @@ public class OptionFacade {
 	@Autowired
 	private OptionDao optionDao;
 
-	public List<Option> queryAll(String catergory) {
-		List<Option> entities = this.optionDao.findByCatergory(catergory);
+	public List<Option> queryAll(String category) {
+		List<Option> entities = this.optionDao.findByCategory(category);
 		if (entities.size() == 0) {
 			log.trace(MessageFormat.format(MessageConstant.QUERY_NO_DATA, DatabaseConstant.TABLE_OPTION));
 		}
@@ -32,10 +32,10 @@ public class OptionFacade {
 	}
 
 	public Option insert(Option entity) throws FieldMissingException, AlreadyExistException {
-		if (!BaseAppUtil.isAllPresent(entity, entity.getCatergory(), entity.getName())) {
+		if (!BaseAppUtil.isAllPresent(entity, entity.getCategory(), entity.getName())) {
 			throw new FieldMissingException();
 		}
-		Optional<Option> optional = this.optionDao.findByCatergoryAndName(entity.getCatergory(), entity.getName());
+		Optional<Option> optional = this.optionDao.findByCategoryAndName(entity.getCategory(), entity.getName());
 		if (optional.isPresent()) {
 			throw new AlreadyExistException();
 		}

@@ -117,20 +117,20 @@ export const reverseNumberComma = (str: string): number => {
     return 0;
 };
 
-export const getBenifitColor = (num: number, stockType: StockType): string => {
+export const getBenefitColor = (num: number, stockType: StockType): string => {
     if (num === 0) {
         return 'secondary';
     }
     let positive: string = '';
-    let negitive: string = '';
+    let negative: string = '';
     if (stockType === StockType.TW) {
         positive = 'danger';
-        negitive = 'success';
+        negative = 'success';
     } else {
         positive = 'success';
-        negitive = 'danger';
+        negative = 'danger';
     }
-    return num > 0 ? positive : negitive;
+    return num > 0 ? positive : negative;
 };
 
 export const bindEnterKey = (onEnterKeyDown: () => void) => (event: React.KeyboardEvent<HTMLFormElement>) => {

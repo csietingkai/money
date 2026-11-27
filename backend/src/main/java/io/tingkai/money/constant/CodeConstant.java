@@ -18,7 +18,7 @@ public class CodeConstant {
 	public static final LocalDateTime DATE_TIME_MAX = LocalDateTime.of(2099, Month.DECEMBER, 31, 23, 59);
 
 	// === mail === //
-	public static final String CONFIRM_EMAIL_SUBJECT = "Money AP Confrim Email";
+	public static final String CONFIRM_EMAIL_SUBJECT = "Money AP Confirm Email";
 	public static final String CONFIRM_EMAIL_CONTENT = "Click the following link to verify email:\n";
 
 	// === account === //
