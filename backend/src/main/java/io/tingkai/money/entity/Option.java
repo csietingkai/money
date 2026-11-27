@@ -4,7 +4,6 @@ import java.text.MessageFormat;
 import java.util.UUID;
 
 import io.tingkai.money.constant.DatabaseConstant;
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -15,14 +14,13 @@ import lombok.Data;
 
 @Entity
 @Data
-@Table(name = DatabaseConstant.TABLE_OPTION, uniqueConstraints = { @UniqueConstraint(columnNames = { "catergory", "name" }) })
+@Table(name = DatabaseConstant.TABLE_OPTION, uniqueConstraints = { @UniqueConstraint(columnNames = { "category", "name" }) })
 public class Option {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	protected UUID id;
 
-	@Column(name = "catergory")
 	protected String category;
 
 	protected String name;

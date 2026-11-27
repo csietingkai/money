@@ -21,10 +21,10 @@ CREATE TABLE IF NOT EXISTS exchange_rate_record (
 
 CREATE TABLE IF NOT EXISTS options (
 	id uuid NOT NULL DEFAULT uuid_generate_v4(),
-	catergory VARCHAR NOT NULL,
+	category VARCHAR NOT NULL,
 	name VARCHAR NOT NULL,
 	PRIMARY KEY (id),
-	UNIQUE (catergory, name)
+	UNIQUE (category, name)
 );
 
 CREATE TABLE IF NOT EXISTS bank_info (
@@ -216,7 +216,7 @@ CREATE TABLE IF NOT EXISTS user_fund_record (
 	CONSTRAINT fk_user_account_record_id FOREIGN KEY (account_record_id) REFERENCES account_record(id)
 );
 
-insert into options (catergory, name, en_text, tw_text) values
+insert into options (category, name) values
 	('FILE_TYPE', 'STOCK'),
 	('FILE_TYPE', 'FUND'),
 	('FILE_TYPE', 'CREDIT_CARD'),
@@ -224,11 +224,11 @@ insert into options (catergory, name, en_text, tw_text) values
 	('FILE_TYPE', 'SALARY_SLIP'),
 	('FILE_TYPE', 'OTHER');
 
-insert into options (catergory, name, en_text, tw_text) values
+insert into options (category, name) values
 	('STOCK_TYPE', 'TW'),
 	('STOCK_TYPE', 'US');
 
-insert into options (catergory, name, en_text, tw_text) values
+insert into options (category, name) values
 	('RECORD_TYPE', 'SALARY'),
 	('RECORD_TYPE', 'BONUS'),
 	('RECORD_TYPE', 'FOOD'),
