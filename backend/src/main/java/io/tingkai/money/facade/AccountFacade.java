@@ -35,10 +35,11 @@ public class AccountFacade {
 		return entities;
 	}
 
-	public Account query(UUID id) {
-		Optional<Account> optional = this.accountDao.findById(id);
+	public Account query(UUID id, UUID userId) throws NotExistException {
+		Optional<Account> optional = this.accountDao.findByIdAndUserId(id, userId);
 		if (optional.isEmpty()) {
 			log.trace(MessageFormat.format(MessageConstant.QUERY_NO_DATA, DatabaseConstant.TABLE_ACCOUNT));
+			throw new NotExistException();
 		}
 		return optional.get();
 	}

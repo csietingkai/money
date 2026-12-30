@@ -14,6 +14,7 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import io.tingkai.auth.util.ContextUtil;
 import io.tingkai.base.constant.BaseCodeConstant;
 import io.tingkai.base.log.Loggable;
 import io.tingkai.base.model.exception.AlreadyExistException;
@@ -88,8 +89,9 @@ public class ExchangeRateService {
 		final BigDecimal srcPayment = request.getSrcPayment();
 		final BigDecimal targetPayment = request.getTargetPayment();
 
-		Account fromAccount = this.accountFacade.query(fromAccountId);
-		Account toAccount = this.accountFacade.query(toAccountId);
+		UUID userId = ContextUtil.getUserId();
+		Account fromAccount = this.accountFacade.query(fromAccountId, userId);
+		Account toAccount = this.accountFacade.query(toAccountId, userId);
 
 		if (fromAccount.getBalance().compareTo(srcPayment) < 0) {
 			throw new AccountBalanceNotEnoughException(fromAccount.getName());

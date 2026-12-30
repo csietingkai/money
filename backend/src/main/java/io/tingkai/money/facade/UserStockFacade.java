@@ -41,10 +41,11 @@ public class UserStockFacade {
 		return entities;
 	}
 
-	public UserStock query(UUID id) {
-		Optional<UserStock> optional = this.userStockDao.findById(id);
+	public UserStock query(UUID id, UUID userId) throws NotExistException {
+		Optional<UserStock> optional = this.userStockDao.findByIdAndUserId(id, userId);
 		if (optional.isEmpty()) {
 			log.trace(MessageFormat.format(MessageConstant.QUERY_NO_DATA, DatabaseConstant.TABLE_USER_STOCK));
+			throw new NotExistException();
 		}
 		return optional.get();
 	}

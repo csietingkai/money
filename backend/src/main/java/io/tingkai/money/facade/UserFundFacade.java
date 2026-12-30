@@ -33,10 +33,11 @@ public class UserFundFacade {
 		return entities;
 	}
 
-	public UserFund query(UUID id) {
-		Optional<UserFund> optional = this.userFundDao.findById(id);
+	public UserFund query(UUID id, UUID userId) throws NotExistException {
+		Optional<UserFund> optional = this.userFundDao.findByIdAndUserId(id, userId);
 		if (optional.isEmpty()) {
 			log.trace(MessageFormat.format(MessageConstant.QUERY_NO_DATA, DatabaseConstant.TABLE_USER_FUND));
+			throw new NotExistException();
 		}
 		return optional.get();
 	}

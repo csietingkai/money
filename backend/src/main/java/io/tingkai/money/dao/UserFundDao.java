@@ -12,6 +12,8 @@ import io.tingkai.money.entity.UserFund;
 @Repository
 public interface UserFundDao extends JpaRepository<UserFund, UUID> {
 
+	public Optional<UserFund> findByIdAndUserId(UUID id, UUID userId);
+
 	public List<UserFund> findByUserId(UUID userId);
 
 	public Optional<UserFund> findByUserIdAndFundCode(UUID userId, String fundCode);

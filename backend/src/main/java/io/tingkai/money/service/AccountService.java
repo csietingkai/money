@@ -104,7 +104,7 @@ public class AccountService {
 
 	@Transactional
 	public Account update(AccountEditRequest req) throws NotExistException, FieldMissingException {
-		Account entity = this.accountFacade.query(req.getId());
+		Account entity = this.accountFacade.query(req.getId(), ContextUtil.getUserId());
 		entity.setName(req.getName());
 		entity.setBankCode(req.getBankCode());
 		entity.setBankNo(req.getBankNo());
@@ -114,8 +114,10 @@ public class AccountService {
 
 	@Transactional
 	public void remove(UUID id) {
-		this.accountFacade.remove(id);
-		this.syncCache(ContextUtil.getUserId());
+		UUID userId = ContextUtil.getUserId();
+		Account entity = this.accountFacade.query(id, userId);
+		this.accountFacade.remove(entity.getId());
+		this.syncCache(userId);
 	}
 
 	public MonthBalanceVo getAllRecordInMonth(int monthCnt) {
@@ -176,6 +178,9 @@ public class AccountService {
 	}
 
 	public List<AccountRecordVo> getAllRecords(@Nullable UUID accountId, @Nullable LocalDate startDate, @Nullable LocalDate endDate, @Nullable String recordType, @Nullable String desc, @Nullable List<AccountRecordTransType> amount, boolean latestFirstOrder) {
+		if (BaseAppUtil.isPresent(accountId)) {
+			this.accountFacade.query(accountId, ContextUtil.getUserId());
+		}
 		List<Account> accounts = this.userCache.opsForValue().get(MessageFormat.format(CodeConstant.ACCOUNT_LIST, ContextUtil.getUserId()));
 		Map<UUID, Account> accountMap = accounts.stream().collect(Collectors.toMap(Account::getId, acc -> acc));
 
@@ -206,7 +211,7 @@ public class AccountService {
 	public AccountRecordVo getRecord(UUID recordId) {
 		AccountRecord entity = this.accountRecordFacade.query(recordId);
 
-		Account account = this.accountFacade.query(entity.getTransFrom());
+		Account account = this.accountFacade.query(entity.getTransFrom(), ContextUtil.getUserId());
 		List<Account> accounts = this.userCache.opsForValue().get(MessageFormat.format(CodeConstant.ACCOUNT_LIST, account.getUserId()));
 		Map<UUID, Account> accountMap = accounts.stream().collect(Collectors.toMap(Account::getId, acc -> acc));
 
@@ -233,7 +238,7 @@ public class AccountService {
 		String description = request.getDescription();
 		UUID fileId = request.getFileId();
 
-		Account account = this.accountFacade.query(accountId);
+		Account account = this.accountFacade.query(accountId, ContextUtil.getUserId());
 		AccountRecord record = new AccountRecord();
 		record.setTransDate(date);
 		record.setTransAmount(amount);
@@ -260,8 +265,8 @@ public class AccountService {
 		String description = request.getDescription();
 		UUID fileId = request.getFileId();
 
-		Account from = this.accountFacade.query(fromId);
-		Account to = this.accountFacade.query(toId);
+		Account from = this.accountFacade.query(fromId, ContextUtil.getUserId());
+		Account to = this.accountFacade.query(toId, ContextUtil.getUserId());
 		if (from.getBalance().compareTo(amount) < 0) {
 			throw new AccountBalanceNotEnoughException(from.getName());
 		}
@@ -292,7 +297,7 @@ public class AccountService {
 		String description = request.getDescription();
 		UUID fileId = request.getFileId();
 
-		Account account = this.accountFacade.query(accountId);
+		Account account = this.accountFacade.query(accountId, ContextUtil.getUserId());
 		AccountRecord record = new AccountRecord();
 		record.setTransDate(date);
 		record.setTransAmount(amount);
@@ -318,22 +323,26 @@ public class AccountService {
 			throw new NotExistException();
 		}
 
+		UUID userId = ContextUtil.getUserId();
 		BigDecimal amount = request.getAmount();
 		UUID toId = request.getToId();
+		if (BaseAppUtil.isPresent(toId)) {
+			this.accountFacade.query(toId, userId);
+		}
 		if (record.getTransFrom().equals(record.getTransTo())) {
-			Account account = this.accountFacade.query(record.getTransFrom());
+			Account account = this.accountFacade.query(record.getTransFrom(), userId);
 			account.setBalance(account.getBalance().add(amount).subtract(record.getTransAmount()));
 			this.accountFacade.update(account);
 		} else {
-			Account fromAccount = this.accountFacade.query(record.getTransFrom());
+			Account fromAccount = this.accountFacade.query(record.getTransFrom(), userId);
 			fromAccount.setBalance(fromAccount.getBalance().add(record.getTransAmount()).subtract(amount));
 			this.accountFacade.update(fromAccount);
 
-			Account toAccount1 = this.accountFacade.query(record.getTransTo());
+			Account toAccount1 = this.accountFacade.query(record.getTransTo(), userId);
 			toAccount1.setBalance(toAccount1.getBalance().subtract(record.getTransAmount()));
 			this.accountFacade.update(toAccount1);
 
-			Account toAccount2 = this.accountFacade.query(toId);
+			Account toAccount2 = this.accountFacade.query(toId, userId);
 			toAccount2.setBalance(toAccount2.getBalance().add(amount));
 			this.accountFacade.update(toAccount2);
 		}
@@ -358,18 +367,19 @@ public class AccountService {
 
 	@Transactional
 	public void reverseRecord(UUID recordId) throws NotExistException, FieldMissingException {
+		UUID userId = ContextUtil.getUserId();
 		AccountRecord record = this.accountRecordFacade.query(recordId);
 		UUID from = record.getTransFrom();
 		UUID to = record.getTransTo();
 		boolean isTransfer = from.compareTo(to) != 0;
 		if (!isTransfer) {
-			Account account = this.accountFacade.query(from);
+			Account account = this.accountFacade.query(from, userId);
 			account.setBalance(account.getBalance().subtract(record.getTransAmount()));
 			this.accountFacade.update(account);
 			this.accountRecordFacade.delete(recordId);
 		} else {
-			Account fromAcc = this.accountFacade.query(from);
-			Account toAcc = this.accountFacade.query(to);
+			Account fromAcc = this.accountFacade.query(from, userId);
+			Account toAcc = this.accountFacade.query(to, userId);
 			fromAcc.setBalance(fromAcc.getBalance().add(record.getTransAmount()));
 			toAcc.setBalance(toAcc.getBalance().subtract(record.getTransAmount()));
 			this.accountFacade.update(fromAcc);

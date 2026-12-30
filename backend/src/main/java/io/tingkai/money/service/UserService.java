@@ -35,6 +35,10 @@ public class UserService {
 		if (BigDecimal.ZERO.compareTo(newSetting.getFundFeeRate()) > 0 || BigDecimal.ONE.compareTo(newSetting.getFundFeeRate()) < 0) {
 			throw new FieldMissingException();
 		}
+		// always write to the setting of current user, ignore the ids sent by the client
+		UserSetting current = this.getUserSetting();
+		newSetting.setId(current.getId());
+		newSetting.setUserId(current.getUserId());
 		return this.userSettingFacade.update(newSetting);
 	}
 }

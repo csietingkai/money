@@ -132,7 +132,8 @@ public class UserStockService {
 	}
 
 	public List<UserStockRecordVo> getOwnStockRecords(UUID userStockId) {
-		List<UserStockRecord> entities = this.userStockRecordFacade.queryAll(userStockId);
+		UserStock userStock = this.userStockFacade.query(userStockId, ContextUtil.getUserId());
+		List<UserStockRecord> entities = this.userStockRecordFacade.queryAll(userStock.getId());
 		List<UUID> accountRecordIds = entities.stream().map(UserStockRecord::getAccountRecordId).distinct().collect(Collectors.toList());
 		List<AccountRecord> accountRecords = this.accountRecordFacade.queryAll(accountRecordIds);
 		Map<UUID, UUID> accountRecordFileIdMap = accountRecords.stream().collect(HashMap::new, (map, accountRecord) -> map.put(accountRecord.getId(), accountRecord.getFileId()), HashMap::putAll);
@@ -175,7 +176,7 @@ public class UserStockService {
 		if (BigDecimal.ZERO.compareTo(share) >= 0) {
 			throw new StockAmountInvalidException(share);
 		}
-		Account account = this.accountFacade.query(accountId);
+		Account account = this.accountFacade.query(accountId, userId);
 		if (account.getBalance().compareTo(total) < 0) {
 			throw new AccountBalanceNotEnoughException(account.getName());
 		}
@@ -249,7 +250,7 @@ public class UserStockService {
 		entity.setAmount(entity.getAmount().subtract(share));
 		entity = this.userStockFacade.update(entity);
 
-		Account account = this.accountFacade.query(accountId);
+		Account account = this.accountFacade.query(accountId, userId);
 		account.setBalance(account.getBalance().add(total));
 		account = this.accountFacade.update(account);
 
@@ -297,7 +298,7 @@ public class UserStockService {
 
 		UserStock entity = this.userStockFacade.queryByUserIdAndStockCode(userId, stockCode);
 
-		Account account = this.accountFacade.query(accountId);
+		Account account = this.accountFacade.query(accountId, userId);
 		account.setBalance(account.getBalance().add(total));
 		account = this.accountFacade.update(account);
 
@@ -339,7 +340,6 @@ public class UserStockService {
 		BigDecimal tax = request.getTax();
 		BigDecimal total = request.getTotal();
 		UUID fileId = request.getFileId();
-		UUID accountRecordId = request.getAccountRecordId();
 		UUID userId = ContextUtil.getUserId();
 
 		if (BigDecimal.ZERO.compareTo(share) >= 0) {
@@ -352,7 +352,7 @@ public class UserStockService {
 		}
 		// handle origin account record and user stock record
 		{
-			UserStock userStock = this.userStockFacade.query(tradeRecord.getUserStockId());
+			UserStock userStock = this.userStockFacade.query(tradeRecord.getUserStockId(), userId);
 			if (tradeRecord.getType() == DealType.BUY) {
 				userStock.setAmount(userStock.getAmount().subtract(tradeRecord.getShare()));
 			} else if (tradeRecord.getType() == DealType.SELL) {
@@ -360,7 +360,7 @@ public class UserStockService {
 			}
 			userStock = this.userStockFacade.update(userStock);
 
-			Account account = this.accountFacade.query(tradeRecord.getAccountId());
+			Account account = this.accountFacade.query(tradeRecord.getAccountId(), userId);
 			AccountRecord accountRecord = this.accountRecordFacade.query(tradeRecord.getAccountRecordId());
 			account.setBalance(account.getBalance().subtract(accountRecord.getTransAmount()));
 			account = this.accountFacade.update(account);
@@ -374,7 +374,7 @@ public class UserStockService {
 		}
 		userStock = this.userStockFacade.update(userStock);
 
-		Account account = this.accountFacade.query(accountId);
+		Account account = this.accountFacade.query(accountId, userId);
 		if (tradeRecord.getType() == DealType.BUY) {
 			account.setBalance(account.getBalance().subtract(total));
 		} else if (tradeRecord.getType() == DealType.SELL || tradeRecord.getType() == DealType.BONUS) {
@@ -382,7 +382,8 @@ public class UserStockService {
 		}
 		account = this.accountFacade.update(account);
 
-		AccountRecord accountRecord = this.accountRecordFacade.query(accountRecordId);
+		// use the linked id of the trade record, never the one sent by the client
+		AccountRecord accountRecord = this.accountRecordFacade.query(tradeRecord.getAccountRecordId());
 		if (tradeRecord.getType() == DealType.BUY) {
 			accountRecord.setDescription(MessageFormat.format(MessageConstant.USER_STOCK_BUY_SUCCESS, stockCode, share, price));
 			accountRecord.setTransAmount(BigDecimal.ZERO.subtract(total));
@@ -422,16 +423,17 @@ public class UserStockService {
 			throw new NotExistException();
 		}
 
+		UUID userId = ContextUtil.getUserId();
+		UserStock userStock = this.userStockFacade.query(userStockRecord.getUserStockId(), userId);
 		this.userStockRecordFacade.delete(recordId);
 
-		UserStock userStock = this.userStockFacade.query(userStockRecord.getUserStockId());
 		if (userStockRecord.getType() == DealType.BUY) {
 			userStock.setAmount(userStock.getAmount().subtract(userStockRecord.getShare()));
 		} else if (userStockRecord.getType() == DealType.SELL) {
 			userStock.setAmount(userStock.getAmount().add(userStockRecord.getShare()));
 		}
 
-		Account account = this.accountFacade.query(userStockRecord.getAccountId());
+		Account account = this.accountFacade.query(userStockRecord.getAccountId(), userId);
 		AccountRecord accountRecord = this.accountRecordFacade.query(userStockRecord.getAccountRecordId());
 		account.setBalance(account.getBalance().subtract(accountRecord.getTransAmount()));
 		this.accountFacade.update(account);

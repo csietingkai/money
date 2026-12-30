@@ -74,7 +74,7 @@ public class FinancialFileService {
 	}
 
 	public FinancialFile get(UUID fileId) {
-		return this.financialFileFacade.query(fileId);
+		return this.financialFileFacade.query(fileId, ContextUtil.getUserId());
 	}
 
 	@Transactional
@@ -93,7 +93,7 @@ public class FinancialFileService {
 
 	@Transactional
 	public FinancialFile update(UUID id, String type, LocalDateTime date) throws NotExistException, FieldMissingException {
-		FinancialFile entity = this.financialFileFacade.query(id);
+		FinancialFile entity = this.get(id);
 		entity.setType(type);
 		entity.setDate(date);
 		return this.financialFileFacade.update(entity);

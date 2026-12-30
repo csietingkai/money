@@ -58,10 +58,11 @@ public class FinancialFileFacade {
 		return entities;
 	}
 
-	public FinancialFile query(UUID id) {
-		Optional<FinancialFile> optional = this.financialFileDao.findById(id);
+	public FinancialFile query(UUID id, UUID userId) throws NotExistException {
+		Optional<FinancialFile> optional = this.financialFileDao.findByIdAndUserId(id, userId);
 		if (optional.isEmpty()) {
 			log.trace(MessageFormat.format(MessageConstant.QUERY_NO_DATA, DatabaseConstant.TABLE_FINANCIAL_FILE));
+			throw new NotExistException();
 		}
 		return optional.get();
 	}
