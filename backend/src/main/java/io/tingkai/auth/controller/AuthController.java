@@ -14,6 +14,7 @@ import io.tingkai.auth.model.exception.AuthTokenExpireException;
 import io.tingkai.auth.model.exception.IllegalRoleException;
 import io.tingkai.auth.model.exception.UserNotFoundException;
 import io.tingkai.auth.model.exception.WrongPasswordException;
+import io.tingkai.auth.model.request.RegisterRequest;
 import io.tingkai.auth.model.response.AuthResponse;
 import io.tingkai.auth.security.AuthToken;
 import io.tingkai.auth.security.AuthTokenService;
@@ -49,8 +50,8 @@ public class AuthController {
 	}
 
 	@RequestMapping(value = AuthController.REGISTER_PATH, method = RequestMethod.POST)
-	public AuthResponse register(@RequestBody User user) throws IllegalRoleException, AlreadyExistException, FieldMissingException {
-		userService.create(user);
+	public AuthResponse register(@RequestBody RegisterRequest request) throws IllegalRoleException, AlreadyExistException, FieldMissingException {
+		userService.create(request.getName(), request.getPwd());
 		return new AuthResponse(true, null, BaseMessageConstant.SUCCESS);
 	}
 

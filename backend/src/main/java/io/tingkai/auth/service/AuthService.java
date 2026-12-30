@@ -1,13 +1,11 @@
 package io.tingkai.auth.service;
 
-import java.text.MessageFormat;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import io.tingkai.auth.constant.AuthConstant;
 import io.tingkai.auth.entity.User;
 import io.tingkai.auth.enumeration.Role;
 import io.tingkai.auth.facade.UserFacade;
@@ -19,11 +17,9 @@ import io.tingkai.base.model.exception.AlreadyExistException;
 import io.tingkai.base.model.exception.FieldMissingException;
 import io.tingkai.base.model.exception.NotExistException;
 import io.tingkai.base.util.BaseAppUtil;
-import lombok.extern.slf4j.Slf4j;
 
 @Service
 @Loggable
-@Slf4j
 public class AuthService {
 
 	@Autowired
@@ -47,12 +43,15 @@ public class AuthService {
 		return user;
 	}
 
-	public User create(User entity) throws AlreadyExistException, FieldMissingException {
-		if (entity.getRole() != Role.USER) {
-			log.warn(MessageFormat.format(AuthConstant.CREATE_USER_WARN, entity.getName(), "Role Error"));
-			entity.setRole(Role.USER);
+	public User create(String name, String pwd) throws AlreadyExistException, FieldMissingException {
+		if (!BaseAppUtil.isAllPresent(name, pwd)) {
+			throw new FieldMissingException();
 		}
-		entity.setPwd(bCryptPasswordEncoder.encode(entity.getPwd()));
+		// always build a new entity, a client supplied id would make save() overwrite an existing user
+		User entity = new User();
+		entity.setName(name);
+		entity.setRole(Role.USER);
+		entity.setPwd(bCryptPasswordEncoder.encode(pwd));
 		return userFacade.insert(entity);
 	}
 
