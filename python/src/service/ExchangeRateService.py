@@ -2,7 +2,7 @@ from contextlib import closing
 import csv
 import datetime
 import io
-import urllib
+import urllib.request
 
 from entity.ExchangeRateRecord import ExchangeRateRecord
 from facade import ExchangeRateRecordFacade
@@ -22,7 +22,7 @@ def fetchAllExchangeRateRecord(currency: str):
         while target.year * 12 + target.month <= now.year * 12 + now.month:
             print('[DEBUG] fetching exchange rate <{currency}> {year}/{month} data...'.format(currency = currency, year = target.year, month = target.month))
             url = CodeConstant.EXCHANGE_RATE_RECORD_URL.format(year = str(target.year), month = str(target.month).zfill(2), currency = currency)
-            url_open = urllib.request.urlopen(url)
+            url_open = urllib.request.urlopen(url, timeout = CodeConstant.REQUEST_TIMEOUT)
             csvfile = csv.reader(io.StringIO(url_open.read().decode('utf-8')), delimiter=',')
             skipFirstRow = False
             for row in csvfile:

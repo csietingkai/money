@@ -1,3 +1,6 @@
+# seconds to wait for external sites, so a stalled connection never hangs the service
+REQUEST_TIMEOUT = 30
+
 EXCHANGE_RATE_RECORD_URL = 'https://rate.bot.com.tw/xrt/flcsv/0/{year}-{month}/{currency}'
 
 FUND_NAME_URL = 'https://apis.fundrich.com.tw/FRSDataCenter/GetFundDetail'

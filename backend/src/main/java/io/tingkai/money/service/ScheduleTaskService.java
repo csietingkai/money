@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -77,23 +78,19 @@ public class ScheduleTaskService {
 		}
 
 		List<ExchangeRate> exchangeRates = this.exchangeRateFacade.queryAll();
-		for (ExchangeRate exchangeRate : exchangeRates) {
-			if (BaseStringUtil.equals("TWD", exchangeRate.getCurrency())) {
-				continue;
-			}
-			ExchangeRateRecord lastRecord = this.exchangeRateRecordFacade.latestRecord(exchangeRate.getCurrency());
-			if ((BaseAppUtil.isPresent(lastRecord) && !today.toLocalDate().isEqual(lastRecord.getDate().toLocalDate())) || BaseAppUtil.isEmpty(lastRecord)) {
-				log.info(MessageFormat.format("Fetching {0}<{1}> records", exchangeRate.getName(), exchangeRate.getCurrency()));
-				pythonCache.opsForValue().set(CodeConstant.EXCHANGE_RATE_FETCHING_CURRENCY, exchangeRate.getCurrency());
-				pythonFetcherService.fetchExchangeRateRecord(exchangeRate.getCurrency());
-				try {
-					TimeUnit.SECONDS.sleep(3);
-				} catch (InterruptedException e) {
-					log.warn(e.getMessage());
+		try {
+			for (ExchangeRate exchangeRate : exchangeRates) {
+				if (BaseStringUtil.equals("TWD", exchangeRate.getCurrency())) {
+					continue;
+				}
+				ExchangeRateRecord lastRecord = this.exchangeRateRecordFacade.latestRecord(exchangeRate.getCurrency());
+				if ((BaseAppUtil.isPresent(lastRecord) && !today.toLocalDate().isEqual(lastRecord.getDate().toLocalDate())) || BaseAppUtil.isEmpty(lastRecord)) {
+					this.fetchRecord(CodeConstant.EXCHANGE_RATE_FETCHING_CURRENCY, exchangeRate.getName(), exchangeRate.getCurrency(), pythonFetcherService::fetchExchangeRateRecord);
 				}
 			}
+		} finally {
+			pythonCache.delete(CodeConstant.EXCHANGE_RATE_FETCHING_CURRENCY);
 		}
-		pythonCache.delete(CodeConstant.EXCHANGE_RATE_FETCHING_CURRENCY);
 	}
 
 	private void fetchStocksRecords(LocalDateTime today) {
@@ -107,20 +104,16 @@ public class ScheduleTaskService {
 		stocks.addAll(this.stockFacade.queryByUserStockExist());
 		stocks.addAll(this.stockFacade.queryByUserTrackingStockExist());
 		stocks = stocks.stream().filter(BaseAppUtil.distinctByKey(Stock::getId)).collect(Collectors.toList());
-		for (Stock stock : stocks) {
-			StockRecord lastRecord = this.stockRecordFacade.latestRecord(stock.getCode());
-			if ((BaseAppUtil.isPresent(lastRecord) && !today.toLocalDate().isEqual(lastRecord.getDealDate().toLocalDate())) || BaseAppUtil.isEmpty(lastRecord)) {
-				log.info(MessageFormat.format("Fetching {0}<{1}> records", stock.getName(), stock.getCode()));
-				pythonCache.opsForValue().set(CodeConstant.STOCK_FETCHING_CODE, stock.getCode());
-				pythonFetcherService.fetchStockRecord(stock.getCode());
-				try {
-					TimeUnit.SECONDS.sleep(3);
-				} catch (InterruptedException e) {
-					log.warn(e.getMessage());
+		try {
+			for (Stock stock : stocks) {
+				StockRecord lastRecord = this.stockRecordFacade.latestRecord(stock.getCode());
+				if ((BaseAppUtil.isPresent(lastRecord) && !today.toLocalDate().isEqual(lastRecord.getDealDate().toLocalDate())) || BaseAppUtil.isEmpty(lastRecord)) {
+					this.fetchRecord(CodeConstant.STOCK_FETCHING_CODE, stock.getName(), stock.getCode(), pythonFetcherService::fetchStockRecord);
 				}
 			}
+		} finally {
+			pythonCache.delete(CodeConstant.STOCK_FETCHING_CODE);
 		}
-		pythonCache.delete(CodeConstant.STOCK_FETCHING_CODE);
 	}
 
 	private void fetchFundsRecords(LocalDateTime today) {
@@ -134,19 +127,33 @@ public class ScheduleTaskService {
 		funds.addAll(this.fundFacade.queryByUserFundExist());
 		funds.addAll(this.fundFacade.queryByUserTrackingFundExist());
 		funds = funds.stream().filter(BaseAppUtil.distinctByKey(Fund::getId)).collect(Collectors.toList());
-		for (Fund fund : funds) {
-			FundRecord lastRecord = this.fundRecordFacade.latestRecord(fund.getCode());
-			if ((BaseAppUtil.isPresent(lastRecord) && !today.toLocalDate().isEqual(lastRecord.getDate().toLocalDate())) || BaseAppUtil.isEmpty(lastRecord)) {
-				log.info(MessageFormat.format("Fetching {0}<{1}> records", fund.getName(), fund.getCode()));
-				pythonCache.opsForValue().set(CodeConstant.FUND_FETCHING_CODE, fund.getCode());
-				pythonFetcherService.fetchFundRecord(fund.getCode());
-				try {
-					TimeUnit.SECONDS.sleep(3);
-				} catch (InterruptedException e) {
-					log.warn(e.getMessage());
+		try {
+			for (Fund fund : funds) {
+				FundRecord lastRecord = this.fundRecordFacade.latestRecord(fund.getCode());
+				if ((BaseAppUtil.isPresent(lastRecord) && !today.toLocalDate().isEqual(lastRecord.getDate().toLocalDate())) || BaseAppUtil.isEmpty(lastRecord)) {
+					this.fetchRecord(CodeConstant.FUND_FETCHING_CODE, fund.getName(), fund.getCode(), pythonFetcherService::fetchFundRecord);
 				}
 			}
+		} finally {
+			pythonCache.delete(CodeConstant.FUND_FETCHING_CODE);
 		}
-		pythonCache.delete(CodeConstant.FUND_FETCHING_CODE);
+	}
+
+	/**
+	 * a failed item is logged and skipped, it should not stop the rest of the items
+	 */
+	private void fetchRecord(String fetchingKey, String name, String code, Consumer<String> fetcher) {
+		log.info(MessageFormat.format("Fetching {0}<{1}> records", name, code));
+		pythonCache.opsForValue().set(fetchingKey, code, CodeConstant.FETCHING_KEY_TTL);
+		try {
+			fetcher.accept(code);
+		} catch (RuntimeException e) {
+			log.warn(MessageFormat.format("Fetching {0}<{1}> records failed", name, code), e);
+		}
+		try {
+			TimeUnit.SECONDS.sleep(3);
+		} catch (InterruptedException e) {
+			log.warn(e.getMessage());
+		}
 	}
 }

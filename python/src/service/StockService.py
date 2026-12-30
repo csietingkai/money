@@ -1,9 +1,11 @@
 import datetime
+import io
 import requests
 import pandas
 import time
 import re
 import traceback
+import urllib.request
 import yfinance as yf
 from typing import Optional
 
@@ -21,7 +23,10 @@ MarketTypes = {
 def fetchStock(targetCode):
     try:
         url = CodeConstant.STOCK_LIST_URL.format(owncode = targetCode)
-        data = pandas.read_html(url, encoding='big5')[0]
+        # read_html(url) has no timeout option, so download the page first
+        with urllib.request.urlopen(url, timeout = CodeConstant.REQUEST_TIMEOUT) as response:
+            html = io.BytesIO(response.read())
+        data = pandas.read_html(html, encoding='big5')[0]
         length = len(data[0])
         print('[INFO] fetched {length} data, processing...'.format(length = length))
         for row in range(length):
@@ -159,7 +164,7 @@ def fetchStockRecordFromTwse(code: str, start: int, end: Optional[int]):
         while currentYear * 12 + currentMonth <= endYear * 12 + endMonth:
             print('[INFO] fetching stock code<{code}> from TWSE with {year}/{month} data'.format(code = code, year = currentYear, month = currentMonth))
             url = CodeConstant.STOCK_TWSE_RECORD_URL.format(code = code, date = AppUtil.toDateStr(currentYear, currentMonth, 1))
-            response = requests.get(url)
+            response = requests.get(url, timeout = CodeConstant.REQUEST_TIMEOUT)
             jsonResponse = response.json()
             response.close()
             if 'data' in jsonResponse and isinstance(jsonResponse['data'], list):
@@ -218,7 +223,7 @@ def fetchStockRecordFromTpex(code: str, start: int, end: Optional[int]):
         while currentYear * 12 + currentMonth <= endYear * 12 + endMonth:
             print('[INFO] fetching stock code<{code}> from TPEX with {year}/{month} data'.format(code = code, year = currentYear, month = currentMonth))
             url = CodeConstant.STOCK_TPEX_RECORD_URL.format(code = code, date = AppUtil.toDateStr(currentYear - 1911, currentMonth, 1, '/'))
-            response = requests.get(url)
+            response = requests.get(url, timeout = CodeConstant.REQUEST_TIMEOUT)
             jsonResponse = response.json()
             response.close()
             if 'aaData' in jsonResponse and isinstance(jsonResponse['aaData'], list):

@@ -1,6 +1,7 @@
 package io.tingkai.money.constant;
 
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.Month;
 
@@ -46,6 +47,8 @@ public class CodeConstant {
 
 	// === fund list === //
 	public static final String FUND_FETCHING_CODE = "fetching-fund-code";
+	/** releases the fetching keys if AP stops in the middle, must be longer than the read timeout in WebMvcConfig */
+	public static final Duration FETCHING_KEY_TTL = Duration.ofMinutes(15);
 
 	// === user tracking fund === //
 	public static final String USER_TRACKING_FUND_KEY = "track-fund-user:{0}";
