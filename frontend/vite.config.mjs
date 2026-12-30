@@ -6,7 +6,6 @@ import autoprefixer from 'autoprefixer'
 export default defineConfig(({ mode }) => {
     // Load .env
     const env = loadEnv(mode, process.cwd(), '')
-    process.env = { ...process.env, ...env }
 
     return {
         base: './',
@@ -22,7 +21,8 @@ export default defineConfig(({ mode }) => {
         },
         define: {
             // vitejs does not support process.env so we have to redefine it
-            'process.env': process.env,
+            // only expose what the client needs, never the whole process.env
+            'process.env.API_URL': JSON.stringify(env.API_URL),
         },
         esbuild: {
             loader: 'tsx',
